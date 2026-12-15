@@ -155,3 +155,11 @@ things that aren't sequences, and the profile photo (per Joshua's request).
 - Motion: sections fade up on scroll (`ScrollReveal`), cards lift on hover,
   the current role's dot pulses, the contact panel's light drifts, and the gradient flows slowly.
   All of it is off under reduced motion, and nothing is hidden without JavaScript.
+
+## 13. Experiment 2: "Pit wall" (branch `experiment-2`, from `v1-stable`)
+
+- Character: precise, fast engineering telemetry; racing green with brass.
+- Colour: light paper #F1F3EE, ink #10231C, accent #0F6B4B, gradient green to brass.
+  Dark paper #0B1511, ink #EAF1EC, accent mint #4FDC9F, gradient mint to gold #E8C25A.
+- Type: Chakra Petch for headings, role and card titles and the wordmark; IBM Plex Sans for body;
+  IBM Plex Mono for labels and the terminal.
