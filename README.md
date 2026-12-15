@@ -16,7 +16,8 @@ is `public/Joshua-JJ-Wonder-Resume.pdf`; replace that file to update it.
 ## Stack
 
 Next.js 16 (App Router, fully static), React 19, TypeScript, hand-written CSS,
-Schibsted Grotesk via `next/font`. Deployed on Vercel from `main`.
+Chakra Petch, IBM Plex Sans and IBM Plex Mono via `next/font`, with a telemetry blue
+glass theme. Deployed on Vercel from `main`. The previous design is tagged `v1-stable`.
 
 ## Editing content
 
