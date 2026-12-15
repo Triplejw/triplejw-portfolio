@@ -5,7 +5,7 @@ Source for [triplejw.in](https://www.triplejw.in), the portfolio of Joshua JJ Wo
 
 ## What's on the page
 
-1. Hero: who Joshua is, a short summary, and an at-a-glance panel
+1. Hero: who Joshua is, a short summary, and a terminal that types out his focus and stack (`hero.terminal`)
 2. What I work on: four skill areas in plain language, with the tools for each
 3. Experience: one short entry per role
 4. Projects, education and credentials, contact
