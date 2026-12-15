@@ -8,6 +8,8 @@ import {
   profile,
   projects,
 } from "./content";
+import { Logo } from "./components/Logo";
+import { ScrollReveal } from "./components/ScrollReveal";
 import { Terminal } from "./components/Terminal";
 import { ThemeToggle } from "./components/ThemeToggle";
 
@@ -41,8 +43,9 @@ export default function Home() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <a className="wordmark" href="#top">
-            {profile.name}
+          <a className="wordmark" href="#top" aria-label={`${profile.name}, back to top`}>
+            <Logo />
+            <span>{profile.name}</span>
           </a>
           <nav aria-label="Sections">
             <ul className="nav-links">
@@ -62,16 +65,23 @@ export default function Home() {
       <main id="main">
         <section className="hero container" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-name reveal" style={step(0)}>
-              {profile.name}, {profile.role.toLowerCase()}
+            <p className="hero-greeting reveal" style={step(0)}>
+              {hero.greeting}
             </p>
-            <h1 id="hero-title" className="reveal" style={step(1)}>
-              {hero.headline}
+            <h1 id="hero-title">
+              <span className="hero-role reveal" style={step(1)}>
+                {hero.role}
+              </span>
+              <span className="hero-domains reveal" style={step(2)}>
+                <span className="gradient-text">
+                  {hero.domains.slice(0, -1).join(", ")} &amp; {hero.domains[hero.domains.length - 1]}
+                </span>
+              </span>
             </h1>
-            <p className="hero-summary reveal" style={step(2)}>
+            <p className="hero-summary reveal" style={step(3)}>
               {hero.summary}
             </p>
-            <div className="hero-actions reveal" style={step(3)}>
+            <div className="hero-actions reveal" style={step(4)}>
               <a className="button" href={profile.resume} download>
                 Download résumé
               </a>
@@ -87,7 +97,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-visual reveal" style={step(4)}>
+          <div className="hero-visual reveal" style={step(5)}>
             <Terminal lines={hero.terminal} title="joshua@triplejw: ~" />
             {profile.availability && (
               <p className="availability">
@@ -99,27 +109,27 @@ export default function Home() {
         </section>
 
         <section className="section container" id="skills" aria-labelledby="skills-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="skills-title">What I work on</h2>
             <p>The tools I use day to day, and what I use them for.</p>
           </div>
           <div className="capabilities">
-            {capabilities.map((item) => (
-              <article className="capability" key={item.title}>
+            {capabilities.map((item, index) => (
+              <article className="capability" key={item.title} data-reveal style={step(index)}>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
                 <ToolList tools={item.tools} label={`Tools for ${item.title}`} />
               </article>
             ))}
           </div>
-          <p className="languages">
+          <p className="languages" data-reveal>
             <span>Languages</span>
             {languages.join(", ")}
           </p>
         </section>
 
         <section className="section container" id="experience" aria-labelledby="experience-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="experience-title">Experience</h2>
           </div>
           <ol className="timeline">
@@ -127,6 +137,7 @@ export default function Home() {
               <li
                 className={index === 0 ? "timeline-item is-current" : "timeline-item"}
                 key={`${role.title}-${role.period}`}
+                data-reveal
               >
                 <article className="role">
                   <header className="role-header">
@@ -150,7 +161,7 @@ export default function Home() {
         </section>
 
         <section className="section container" id="projects" aria-labelledby="projects-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="projects-title">Projects</h2>
             <p>
               Things I have built outside work. More on{" "}
@@ -161,8 +172,8 @@ export default function Home() {
             </p>
           </div>
           <ul className="projects">
-            {projects.map((project) => (
-              <li className="project" key={project.name}>
+            {projects.map((project, index) => (
+              <li className="project" key={project.name} data-reveal style={step(index % 2)}>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <ToolList tools={project.tools} label={`Built with, ${project.name}`} />
@@ -179,18 +190,18 @@ export default function Home() {
         </section>
 
         <section className="section container" aria-labelledby="education-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="education-title">Education and credentials</h2>
           </div>
           <div className="education">
-            <div className="education-item">
+            <div className="education-item" data-reveal style={step(0)}>
               <p className="kind">Degree</p>
               <h3>{education.degree}</h3>
               <p>{education.school}</p>
               <p className="muted">{education.period}</p>
             </div>
-            {credentials.map((item) => (
-              <div className="education-item" key={item.title}>
+            {credentials.map((item, index) => (
+              <div className="education-item" key={item.title} data-reveal style={step(index + 1)}>
                 <p className="kind">{item.kind}</p>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
@@ -208,7 +219,7 @@ export default function Home() {
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <div className="container">
-            <div className="contact-panel">
+            <div className="contact-panel" data-reveal>
               <h2 id="contact-title">Let&apos;s talk</h2>
               <p>
                 Happy to hear about roles, projects or questions about my work. Email is the quickest way to reach me.
@@ -225,6 +236,8 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <ScrollReveal />
 
       <footer className="site-footer container">
         <p>© {new Date().getFullYear()} {profile.name}</p>

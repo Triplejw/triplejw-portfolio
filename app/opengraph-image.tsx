@@ -21,18 +21,27 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 30, color: "#4A5567" }}>
-          Joshua JJ Wonder, software engineer in Chennai
+          Hi, I&apos;m Joshua JJ Wonder
         </div>
-        <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>
-          I build backend features and see them through to production
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>
+          <span>Software engineer</span>
+          <span style={{ color: "#2448C8" }}>Backend, DevOps &amp; AI</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 28, color: "#4A5567" }}>
             Python, FastAPI, PostgreSQL, Docker, computer vision
           </div>
-          <svg width="160" height="80" viewBox="0 0 160 80">
-            <path d="M8 72 L8 40 L80 40 L80 8 L152 8" fill="none" stroke="#2448C8" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="80" cy="40" r="10" fill="#2448C8" stroke="#FFFFFF" strokeWidth="4" />
+          <svg width="96" height="96" viewBox="0 0 32 32">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#2448C8" />
+                <stop offset="1" stopColor="#0B8A86" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#g)" />
+            <path d="M11.5 10.5 7 16l4.5 5.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M18.25 9.5 13.75 22.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M20.5 10.5 25 16l-4.5 5.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
       </div>

@@ -146,3 +146,12 @@ things that aren't sequences, and the profile photo (per Joshua's request).
   load; the text lives in `hero.terminal` in `app/content.ts`. Without
   JavaScript or with reduced motion, the finished session shows straight away.
 - Degree corrected to "B.Tech, Electronics and Communication Engineering".
+
+## 11. Revision 4 (2026-12-15)
+
+- Hero copy: greeting, then "Software engineer" over a gradient
+  "Backend, DevOps & AI" line (content: `hero.greeting`, `hero.role`, `hero.domains`).
+- Logo: `</>` in a blue-to-teal gradient tile (`app/components/Logo.tsx`), also the favicon and social card.
+- Motion: sections fade up on scroll (`ScrollReveal`), cards lift on hover,
+  the current role's dot pulses, the contact panel's light drifts, and the gradient flows slowly.
+  All of it is off under reduced motion, and nothing is hidden without JavaScript.

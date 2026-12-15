@@ -19,9 +19,12 @@ export const profile = {
 };
 
 export const hero = {
-  headline: "I build backend features and see them through to production",
+  greeting: "Hi, I'm Joshua JJ Wonder",
+  // Two-line headline: the role, then the domains (shown with a gradient).
+  role: "Software engineer",
+  domains: ["Backend", "DevOps", "AI"],
   summary:
-    "I'm a software engineer focused on the backend. I write APIs in Python, design the PostgreSQL databases behind them, and deploy and run them on Linux servers with Docker. My degree in electronics gave me a second skill set in computer vision, which I use to build AI features into the products I work on.",
+    "I build and run backend systems in Python: the APIs, the PostgreSQL databases behind them and the Linux servers they ship to. I also train computer vision models and connect them to the products I work on.",
   // The terminal session typed out in the hero. "cmd" lines are typed,
   // "out" lines appear after them, "ok" lines get a green check.
   terminal: [
