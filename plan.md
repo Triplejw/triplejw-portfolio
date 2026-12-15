@@ -170,3 +170,11 @@ things that aren't sequences, and the profile photo (per Joshua's request).
 - Colour: cool steel graphite with an electric cyan to cobalt accent, like a race HUD or monitoring dashboard.
   Light paper #F2F4F7, ink #0E1726, accent #0A6EA8, gradient #0A78B4 to #3346D3.
   Dark paper #0A0E15, ink #E8EDF5, accent #4CC9FF, gradient #3FD0FF to #7B8CFF.
+
+## 16. Experiment 5: "Glass" (branch `experiment-5`, from `experiment-4`)
+
+- Same palette and type as experiment 4, plus a glass layer (one CSS block, "Glass (experiment 5)").
+- Fixed, slowly drifting cyan, cobalt and periwinkle light orbs behind the page.
+- Frosted, translucent panes (backdrop blur, hairline light edge, top highlight) for the header,
+  skill and project cards, tool chips, quiet buttons, the terminal (smoked glass) and the contact panel.
+- Projects become cards so they share the glass treatment.
