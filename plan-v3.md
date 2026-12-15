@@ -64,3 +64,9 @@ Diagrams are inline SVG drawn with theme tokens, so they match light and dark, w
 
 - Vercel Analytics, a footer link to the source, a Lighthouse pass, and a reduced blur on low-end mobiles.
 - An EduSync case-study page.
+
+## 7. Review changes (2026-12-15)
+
+- Removed the "Used in N places" tip on tool chips; the tracing highlight stays.
+- Removed the "Recently updated" repos list; the section is now the contribution calendar only.
+- The calendar already includes private contributions (Bumigram commits and pull requests), so it needs no change.

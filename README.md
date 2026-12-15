@@ -10,7 +10,7 @@ Source for [triplejw.in](https://www.triplejw.in), the portfolio of Joshua JJ Wo
 2. What I work on: four skill areas in plain language, with the tools for each
 3. Experience: one short entry per role
 4. Projects, each with a screenshot or a small "how it works" diagram
-5. On GitHub: the contribution calendar and recently updated repos, refreshed daily
+5. On GitHub: the contribution calendar, refreshed daily
 6. Education and credentials, contact (with a copy-email button)
 
 Hovering a tool chip highlights everywhere that tool is used.
@@ -36,9 +36,9 @@ Markup is in [`app/page.tsx`](app/page.tsx), the theme toggle in
 - Terminal commands: [`app/components/terminal-commands.ts`](app/components/terminal-commands.ts) (answers come from `content.ts`).
 - Project visuals: set `visual` on a project to a screenshot in `public/projects/` or a diagram from
   [`app/components/ProjectDiagram.tsx`](app/components/ProjectDiagram.tsx).
-- GitHub section: [`app/components/GitHubActivity.tsx`](app/components/GitHubActivity.tsx); hide repos or replace their
-  descriptions with `githubActivity` in `content.ts`. Set an optional `GITHUB_TOKEN` environment variable on Vercel
-  to raise GitHub's API rate limit. If GitHub can't be reached, the section hides itself.
+- GitHub section: [`app/components/GitHubActivity.tsx`](app/components/GitHubActivity.tsx) reads the public
+  contribution calendar for `profile.githubUser` (private contributions count when that's enabled on GitHub).
+  If GitHub can't be reached, the section hides itself.
 
 ## Local development
 

@@ -1,35 +1,11 @@
 // Server component: fetched at build time and refreshed once a day (ISR).
-// If GitHub can't be reached, each part hides itself; the build never fails.
+// If GitHub can't be reached, the section hides itself; the build never fails.
 
-import { githubActivity, profile, projects } from "../content";
+import { profile } from "../content";
 
 const DAY = 60 * 60 * 24;
 
 type Day = { date: string; level: number; count: number };
-type Repo = {
-  name: string;
-  description: string | null;
-  language: string | null;
-  stars: number;
-  pushedAt: string;
-  url: string;
-};
-
-const LANGUAGE_COLORS: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  Python: "#3572a5",
-  "Jupyter Notebook": "#da5b0b",
-  "C++": "#f34b7d",
-  C: "#555555",
-  CSS: "#663399",
-  HTML: "#e34c26",
-  Dart: "#00b4ab",
-  Go: "#00add8",
-  Rust: "#dea584",
-  Shell: "#89e051",
-};
-
 const headers = { "User-Agent": "portfolio-site" };
 
 async function getCalendar(user: string): Promise<Day[] | null> {
@@ -58,54 +34,6 @@ async function getCalendar(user: string): Promise<Day[] | null> {
   }
 }
 
-async function getRepos(user: string): Promise<Repo[] | null> {
-  try {
-    const token = process.env.GITHUB_TOKEN;
-    const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`, {
-      headers: {
-        ...headers,
-        Accept: "application/vnd.github+json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      next: { revalidate: DAY },
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      name: string;
-      description: string | null;
-      language: string | null;
-      stargazers_count: number;
-      pushed_at: string;
-      html_url: string;
-      fork: boolean;
-      archived: boolean;
-      private: boolean;
-    }[];
-
-    const featured = new Set(
-      projects.flatMap((p) => p.links.map((l) => l.href.toLowerCase().replace(/\/$/, ""))),
-    );
-    const skip = new Set([user.toLowerCase(), ...githubActivity.exclude.map((name) => name.toLowerCase())]);
-
-    return data
-      .filter((r) => !r.fork && !r.archived && !r.private)
-      .filter((r) => !skip.has(r.name.toLowerCase()) && !featured.has(r.html_url.toLowerCase()))
-      .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
-      .slice(0, 4)
-      .map((r) => ({
-        name: r.name,
-        description: githubActivity.descriptions[r.name] ?? r.description,
-        language: r.language,
-        stars: r.stargazers_count,
-        pushedAt: r.pushed_at,
-        url: r.html_url,
-      }));
-  } catch {
-    return null;
-  }
-}
-
-const monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 const monthShort = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 const dayLong = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -171,9 +99,9 @@ function Calendar({ days }: { days: Day[] }) {
   );
 }
 
-export async function GitHubActivity({ step }: { step: (i: number) => React.CSSProperties }) {
-  const [days, repos] = await Promise.all([getCalendar(profile.githubUser), getRepos(profile.githubUser)]);
-  if (!days && !repos?.length) return null;
+export async function GitHubActivity() {
+  const days = await getCalendar(profile.githubUser);
+  if (!days) return null;
 
   return (
     <section className="section container" id="github" aria-labelledby="github-title">
@@ -181,49 +109,9 @@ export async function GitHubActivity({ step }: { step: (i: number) => React.CSSP
         <h2 id="github-title">On GitHub</h2>
         <p>Pulled from GitHub and refreshed every day.</p>
       </div>
-
-      {days && (
-        <div className="github-panel" data-reveal>
-          <Calendar days={days} />
-        </div>
-      )}
-
-      {repos && repos.length > 0 && (
-        <>
-          <h3 className="repos-title" data-reveal>
-            Recently updated
-          </h3>
-          <ul className="repos">
-            {repos.map((repo, index) => (
-              <li className="repo-card" key={repo.name} data-reveal style={step(index)}>
-                <a href={repo.url} target="_blank" rel="noreferrer">
-                  <span className="repo-name">{repo.name}</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                {repo.description && <p>{repo.description}</p>}
-                <p className="repo-meta">
-                  {repo.language && (
-                    <span>
-                      <i style={{ background: LANGUAGE_COLORS[repo.language] ?? "var(--ink-3)" }} aria-hidden="true" />
-                      {repo.language}
-                    </span>
-                  )}
-                  {repo.stars > 0 && (
-                    <span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
-                      </svg>
-                      {repo.stars}
-                      <span className="sr-only"> stars</span>
-                    </span>
-                  )}
-                  <span>Updated {monthYear.format(new Date(repo.pushedAt))}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <div className="github-panel" data-reveal>
+        <Calendar days={days} />
+      </div>
     </section>
   );
 }

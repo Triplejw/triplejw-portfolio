@@ -12,7 +12,7 @@ export const profile = {
   location: "Chennai, India",
   email: "wonderjj2017@gmail.com",
   github: "https://github.com/Triplejw",
-  // Used for the automatic GitHub activity section.
+  // Used for the GitHub contribution calendar.
   githubUser: "Triplejw",
   linkedin: "https://www.linkedin.com/in/joshuajjwonder",
   resume: "/Joshua-JJ-Wonder-Resume.pdf",
@@ -180,18 +180,6 @@ export const projects: {
     },
   },
 ];
-
-// The "On GitHub" section, refreshed from GitHub once a day.
-export const githubActivity = {
-  // Repos never shown in the recent list (the profile README repo is always skipped,
-  // and so are repos already linked from Projects).
-  exclude: [] as string[],
-  // Replace a repo's GitHub description on this site, keyed by repo name.
-  descriptions: {
-    "triplejw-portfolio": "This website: Next.js and TypeScript, with a live terminal and this GitHub feed.",
-    ConvoManage: "A conference management platform with separate roles for organisers, speakers and attendees.",
-  } as Record<string, string>,
-};
 
 export const languages = ["Python", "SQL", "JavaScript", "TypeScript", "HTML and CSS"];
 

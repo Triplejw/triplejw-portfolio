@@ -31,23 +31,14 @@ function ExternalLink({ href, children, className }: { href: string; children: R
   );
 }
 
-// How many places each tool appears, for the hover tracing hint.
-const toolUses = new Map<string, number>();
-for (const tools of [...capabilities, ...experience, ...projects].map((item) => item.tools)) {
-  for (const tool of tools) toolUses.set(tool.toLowerCase(), (toolUses.get(tool.toLowerCase()) ?? 0) + 1);
-}
-
 function ToolList({ tools, label }: { tools: string[]; label: string }) {
   return (
     <ul className="tools" aria-label={label}>
-      {tools.map((tool) => {
-        const uses = toolUses.get(tool.toLowerCase()) ?? 1;
-        return (
-          <li key={tool} data-tool={tool.toLowerCase()} data-uses={uses > 1 ? `Used in ${uses} places` : undefined}>
-            {tool}
-          </li>
-        );
-      })}
+      {tools.map((tool) => (
+        <li key={tool} data-tool={tool.toLowerCase()}>
+          {tool}
+        </li>
+      ))}
     </ul>
   );
 }
@@ -222,7 +213,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <GitHubActivity step={step} />
+        <GitHubActivity />
 
         <section className="section container" aria-labelledby="education-title">
           <div className="section-head" data-reveal>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const GLASS = ".capability, .project, .repo-card";
+const GLASS = ".capability, .project";
 const CARDS = ".capability, .role, .project";
 
 // Page-wide pointer effects, set up once with event delegation:

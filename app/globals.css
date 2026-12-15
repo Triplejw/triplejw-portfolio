@@ -1170,7 +1170,6 @@ body::after {
 
 .capability,
 .project,
-.repo-card,
 .github-panel,
 .contact-panel,
 .terminal {
@@ -1181,7 +1180,6 @@ body::after {
 /* Panes: a sheen fill inside, and a rim of light that catches the top-left edge. */
 .capability,
 .project,
-.repo-card,
 .github-panel {
   position: relative;
   isolation: isolate;
@@ -1197,8 +1195,7 @@ body::after {
 }
 
 .capability:hover,
-.project:hover,
-.repo-card:hover {
+.project:hover {
   background: var(--glass-fill-hover) padding-box, var(--glass-rim) border-box;
   transform: translateY(-3px);
   box-shadow: var(--glass-shine), var(--glass-drop-hover);
@@ -1206,8 +1203,7 @@ body::after {
 
 /* Cursor spotlight: Interactions.tsx sets --mx and --my. */
 .capability::after,
-.project::after,
-.repo-card::after {
+.project::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1221,8 +1217,7 @@ body::after {
 
 @media (hover: hover) {
   .capability:hover::after,
-  .project:hover::after,
-  .repo-card:hover::after {
+  .project:hover::after {
     opacity: 1;
   }
 }
@@ -1284,22 +1279,6 @@ body::after {
   background: var(--accent);
   color: var(--paper);
   box-shadow: 0 0 0 3px var(--accent-wash);
-}
-
-.tools li.is-trace[data-uses]:hover::after {
-  content: attr(data-uses);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  z-index: 5;
-  transform: translateX(-50%);
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.6875rem;
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 .capability.is-traced,
@@ -1749,105 +1728,7 @@ body::after {
   }
 }
 
-.repos-title {
-  margin: 40px 0 16px;
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  font-weight: 600;
-}
-
-.repos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.repo-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border-radius: var(--radius-card);
-}
-
-.repo-card a {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-/* The whole card is the link. */
-.repo-card a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.repo-card:hover .repo-name {
-  color: var(--accent-ink);
-}
-
-.repo-card a:focus-visible {
-  outline: none;
-}
-
-.repo-card:has(a:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.repo-card p {
-  color: var(--ink-2);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.repo-card p:not(.repo-meta) {
-  flex: 1;
-}
-
-.repo-card .repo-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 4px;
-  color: var(--ink-3);
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-}
-
-.repo-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.repo-meta i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.repo-meta svg {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
-}
-
-@media (max-width: 1000px) {
-  .repos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 560px) {
-  .repos {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .github-panel {
     padding: 20px;
   }
