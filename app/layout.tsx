@@ -1,69 +1,60 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Schibsted_Grotesk({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const siteUrl = "https://triplejw-portfolio.vercel.app";
+const title = "Joshua JJ Wonder, backend developer";
+const description =
+  "Backend developer building Python and FastAPI services for a street-level imagery platform: privacy pipelines, map APIs and internal tools. Based in Chennai, India.";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
-  const baseUrl = new URL(`${protocol}://${host}`);
-  const title = "Joshua JJ Wonder — Edge AI & Full-Stack Developer";
-  const description =
-    "Portfolio of Joshua JJ Wonder (TripleJW), an edge AI and full-stack developer turning research into practical products.";
-
-  return {
-    metadataBase: baseUrl,
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  keywords: [
+    "Joshua JJ Wonder",
+    "TripleJW",
+    "Backend Developer",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "PostGIS",
+    "Computer Vision",
+    "Chennai",
+  ],
+  authors: [{ name: "Joshua JJ Wonder", url: siteUrl }],
+  creator: "Joshua JJ Wonder",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: siteUrl,
     title,
     description,
-    keywords: [
-      "Joshua JJ Wonder",
-      "TripleJW",
-      "Edge AI",
-      "AI Engineer",
-      "Full-Stack Developer",
-      "FastAPI",
-      "Computer Vision",
-    ],
-    authors: [{ name: "Joshua JJ Wonder" }],
-    creator: "Joshua JJ Wonder",
-    openGraph: {
-      type: "website",
-      url: baseUrl,
-      title,
-      description,
-      siteName: "TripleJW",
-      images: [{ url: new URL("/og.png", baseUrl).toString(), width: 1732, height: 908, alt: "Joshua JJ Wonder — Edge AI & Full-Stack Developer" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [new URL("/og.png", baseUrl).toString()],
-    },
-  };
-}
+    siteName: "Joshua JJ Wonder",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#F6F7F5",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
+    <html lang="en" className={sans.variable}>
+      <body>{children}</body>
     </html>
   );
 }
