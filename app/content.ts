@@ -12,6 +12,8 @@ export const profile = {
   location: "Chennai, India",
   email: "wonderjj2017@gmail.com",
   github: "https://github.com/Triplejw",
+  // Used for the automatic GitHub activity section.
+  githubUser: "Triplejw",
   linkedin: "https://www.linkedin.com/in/joshuajjwonder",
   resume: "/Joshua-JJ-Wonder-Resume.pdf",
   // Set to null to hide the availability line.
@@ -110,7 +112,19 @@ export const experience: Role[] = [
   },
 ];
 
-export const projects = [
+// A project's visual: a screenshot in public/projects, or one of the
+// diagrams drawn in components/ProjectDiagram.tsx.
+export type ProjectVisual =
+  | { kind: "image"; src: string; width: number; height: number; alt: string }
+  | { kind: "diagram"; diagram: "edusync" | "expense-api"; alt: string };
+
+export const projects: {
+  name: string;
+  description: string;
+  tools: string[];
+  links: { label: string; href: string }[];
+  visual: ProjectVisual;
+}[] = [
   {
     name: "EduSync",
     description:
@@ -120,6 +134,11 @@ export const projects = [
       { label: "Code", href: "https://github.com/Triplejw/EduSync" },
       { label: "Paper", href: "https://doi.org/10.1109/AIMLA67915.2026.11522309" },
     ],
+    visual: {
+      kind: "diagram",
+      diagram: "edusync",
+      alt: "How EduSync works: uploaded notes go through OCR to a Llama 3 model on the local machine, which writes quizzes and summaries. During quizzes, the camera feeds head-pose tracking that gives an attention score on the teacher dashboard.",
+    },
   },
   {
     name: "PulseMix",
@@ -127,6 +146,13 @@ export const projects = [
       "An audio mixing app that runs in the browser, powered by a C++ audio engine compiled to WebAssembly and packaged with Docker.",
     tools: ["C++", "WebAssembly", "TypeScript", "Docker"],
     links: [{ label: "Code", href: "https://github.com/Triplejw/PulseMix" }],
+    visual: {
+      kind: "image",
+      src: "/projects/pulsemix.jpg",
+      width: 1200,
+      height: 1237,
+      alt: "PulseMix workbench in the browser, showing stereo waveforms, a channel strip, stereo width and a three-band equalizer.",
+    },
   },
   {
     name: "Smart Expense API",
@@ -134,14 +160,38 @@ export const projects = [
       "A small REST API for tracking expenses, with input validation, automatic documentation and full test coverage.",
     tools: ["Python", "FastAPI", "pytest"],
     links: [{ label: "Code", href: "https://github.com/Triplejw/diligent-expense-tracker-api" }],
+    visual: {
+      kind: "diagram",
+      diagram: "expense-api",
+      alt: "How the Smart Expense API works: an HTTP request reaches a FastAPI route, Pydantic validates it, the expense store handles it and a JSON response goes back. Tested with pytest at 100% line coverage, with OpenAPI docs.",
+    },
   },
   {
     name: "Image Caption Generator",
     description: "A deep learning model that writes a short description of a photo, with a simple web demo.",
     tools: ["Python", "PyTorch"],
     links: [{ label: "Code", href: "https://github.com/Triplejw/image-caption-generator" }],
+    visual: {
+      kind: "image",
+      src: "/projects/image-caption.jpg",
+      width: 1200,
+      height: 595,
+      alt: "Image Caption Generator web demo: an uploaded photo with the generated caption beside it.",
+    },
   },
 ];
+
+// The "On GitHub" section, refreshed from GitHub once a day.
+export const githubActivity = {
+  // Repos never shown in the recent list (the profile README repo is always skipped,
+  // and so are repos already linked from Projects).
+  exclude: [] as string[],
+  // Replace a repo's GitHub description on this site, keyed by repo name.
+  descriptions: {
+    "triplejw-portfolio": "This website: Next.js and TypeScript, with a live terminal and this GitHub feed.",
+    ConvoManage: "A conference management platform with separate roles for organisers, speakers and attendees.",
+  } as Record<string, string>,
+};
 
 export const languages = ["Python", "SQL", "JavaScript", "TypeScript", "HTML and CSS"];
 

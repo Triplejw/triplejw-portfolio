@@ -8,10 +8,19 @@ import {
   profile,
   projects,
 } from "./content";
+import Image from "next/image";
+import { CopyEmail } from "./components/CopyEmail";
+import { GitHubActivity } from "./components/GitHubActivity";
+import { Interactions } from "./components/Interactions";
 import { Logo } from "./components/Logo";
+import { ProjectDiagram } from "./components/ProjectDiagram";
 import { ScrollReveal } from "./components/ScrollReveal";
 import { Terminal } from "./components/Terminal";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { Toaster } from "./components/Toaster";
+
+// The GitHub section refreshes once a day; the rest of the page is static.
+export const revalidate = 86400;
 
 function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
@@ -22,12 +31,23 @@ function ExternalLink({ href, children, className }: { href: string; children: R
   );
 }
 
+// How many places each tool appears, for the hover tracing hint.
+const toolUses = new Map<string, number>();
+for (const tools of [...capabilities, ...experience, ...projects].map((item) => item.tools)) {
+  for (const tool of tools) toolUses.set(tool.toLowerCase(), (toolUses.get(tool.toLowerCase()) ?? 0) + 1);
+}
+
 function ToolList({ tools, label }: { tools: string[]; label: string }) {
   return (
     <ul className="tools" aria-label={label}>
-      {tools.map((tool) => (
-        <li key={tool}>{tool}</li>
-      ))}
+      {tools.map((tool) => {
+        const uses = toolUses.get(tool.toLowerCase()) ?? 1;
+        return (
+          <li key={tool} data-tool={tool.toLowerCase()} data-uses={uses > 1 ? `Used in ${uses} places` : undefined}>
+            {tool}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -174,6 +194,19 @@ export default function Home() {
           <ul className="projects">
             {projects.map((project, index) => (
               <li className="project" key={project.name} data-reveal style={step(index % 2)}>
+                <div className={project.visual.kind === "diagram" ? "project-visual is-diagram" : "project-visual"}>
+                  {project.visual.kind === "image" ? (
+                    <Image
+                      src={project.visual.src}
+                      width={project.visual.width}
+                      height={project.visual.height}
+                      alt={project.visual.alt}
+                      sizes="(max-width: 720px) 100vw, 540px"
+                    />
+                  ) : (
+                    <ProjectDiagram name={project.visual.diagram} label={project.visual.alt} />
+                  )}
+                </div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <ToolList tools={project.tools} label={`Built with, ${project.name}`} />
@@ -188,6 +221,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <GitHubActivity step={step} />
 
         <section className="section container" aria-labelledby="education-title">
           <div className="section-head" data-reveal>
@@ -224,9 +259,12 @@ export default function Home() {
               <p>
                 Happy to hear about roles, projects or questions about my work. Email is the quickest way to reach me.
               </p>
-              <a className="contact-email" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
+              <p className="contact-email-row">
+                <a className="contact-email" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </a>
+                <CopyEmail email={profile.email} />
+              </p>
               <ul className="contact-links">
                 <li><ExternalLink className="text-link" href={profile.linkedin}>LinkedIn</ExternalLink></li>
                 <li><ExternalLink className="text-link" href={profile.github}>GitHub</ExternalLink></li>
@@ -238,6 +276,8 @@ export default function Home() {
       </main>
 
       <ScrollReveal />
+      <Interactions />
+      <Toaster />
 
       <footer className="site-footer container">
         <p>© {new Date().getFullYear()} {profile.name}</p>

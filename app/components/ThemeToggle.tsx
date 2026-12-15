@@ -1,12 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-type Theme = "light" | "dark";
-
-function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-}
+import { readTheme, setTheme, type Theme } from "./theme";
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -18,20 +13,11 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme | null>(subscribe, readTheme, () => null);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
-  function toggle() {
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage can be unavailable in private mode; the choice still applies to this visit.
-    }
-  }
-
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={toggle}
+      onClick={() => setTheme(next)}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
       title={theme ? `Switch to ${next} theme` : undefined}
     >

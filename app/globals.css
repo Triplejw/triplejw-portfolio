@@ -1053,35 +1053,63 @@ a {
   font-size: 0.8125rem;
 }
 
-/* Glass (experiment 5) -------------------------------------------------- */
+/* Glass ------------------------------------------------------------------ */
 
 :root {
+  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.44));
+  --glass-fill-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.6));
+  --glass-rim: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 40%, rgba(10, 120, 180, 0.22));
   --glass: rgba(255, 255, 255, 0.5);
   --glass-hover: rgba(255, 255, 255, 0.68);
   --glass-chip: rgba(255, 255, 255, 0.55);
+  --glass-solid: rgba(255, 255, 255, 0.88);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-line: rgba(14, 23, 38, 0.08);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-drop: 0 10px 30px -18px rgba(14, 23, 38, 0.25);
+  --glass-drop-hover: 0 18px 40px -18px rgba(14, 23, 38, 0.32);
   --glass-blur: blur(20px) saturate(170%);
+  --spot: rgba(10, 120, 180, 0.1);
+  --grain: 0.05;
   --orb-1: rgba(63, 208, 255, 0.34);
   --orb-2: rgba(51, 70, 211, 0.2);
   --orb-3: rgba(123, 140, 255, 0.26);
   --term-glass: rgba(10, 15, 25, 0.9);
   --contact-glass: rgba(14, 23, 38, 0.9);
+  --contrib-0: rgba(14, 23, 38, 0.07);
+  --contrib-1: rgba(10, 120, 180, 0.28);
+  --contrib-2: rgba(10, 120, 180, 0.55);
+  --contrib-3: #0a78b4;
+  --contrib-4: #3346d3;
+  --contrib-glow: none;
 }
 
 :root[data-theme="dark"] {
-  --glass: rgba(24, 33, 50, 0.42);
-  --glass-hover: rgba(30, 41, 62, 0.55);
-  --glass-chip: rgba(255, 255, 255, 0.06);
-  --glass-edge: rgba(255, 255, 255, 0.1);
-  --glass-line: rgba(255, 255, 255, 0.07);
-  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --orb-1: rgba(63, 208, 255, 0.16);
-  --orb-2: rgba(51, 70, 211, 0.26);
-  --orb-3: rgba(123, 140, 255, 0.14);
-  --term-glass: rgba(6, 9, 15, 0.6);
-  --contact-glass: rgba(24, 33, 50, 0.42);
+  --glass-fill: linear-gradient(160deg, rgba(150, 178, 230, 0.13), rgba(150, 178, 230, 0.04) 65%);
+  --glass-fill-hover: linear-gradient(160deg, rgba(150, 178, 230, 0.18), rgba(150, 178, 230, 0.07) 65%);
+  --glass-rim: linear-gradient(140deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 45%, rgba(76, 201, 255, 0.3));
+  --glass: rgba(150, 178, 230, 0.08);
+  --glass-hover: rgba(150, 178, 230, 0.13);
+  --glass-chip: rgba(255, 255, 255, 0.07);
+  --glass-solid: rgba(22, 30, 46, 0.9);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-drop: 0 14px 36px -20px rgba(0, 0, 0, 0.75);
+  --glass-drop-hover: 0 22px 48px -20px rgba(0, 0, 0, 0.85), 0 0 32px -12px rgba(76, 201, 255, 0.25);
+  --spot: rgba(76, 201, 255, 0.13);
+  --grain: 0.07;
+  --orb-1: rgba(63, 208, 255, 0.26);
+  --orb-2: rgba(51, 70, 211, 0.38);
+  --orb-3: rgba(123, 140, 255, 0.22);
+  --term-glass: rgba(6, 9, 15, 0.66);
+  --contact-glass: linear-gradient(160deg, rgba(150, 178, 230, 0.14), rgba(150, 178, 230, 0.04) 70%);
+  --contrib-0: rgba(255, 255, 255, 0.05);
+  --contrib-1: rgba(76, 201, 255, 0.24);
+  --contrib-2: rgba(76, 201, 255, 0.5);
+  --contrib-3: #4cc9ff;
+  --contrib-4: #a3b0ff;
+  --contrib-glow: 0 0 8px rgba(76, 201, 255, 0.55);
 }
 
 html {
@@ -1104,6 +1132,17 @@ body::before {
     radial-gradient(36% 42% at 12% 58%, var(--orb-2), transparent 70%),
     radial-gradient(30% 36% at 88% 88%, var(--orb-3), transparent 70%);
   filter: blur(8px);
+}
+
+/* Faint grain, so the blur reads as frosted glass rather than flat colour. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1131,18 +1170,25 @@ body::before {
 
 .capability,
 .project,
+.repo-card,
+.github-panel,
 .contact-panel,
 .terminal {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
 }
 
+/* Panes: a sheen fill inside, and a rim of light that catches the top-left edge. */
 .capability,
-.project {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shine), 0 1px 0 var(--glass-line), 0 10px 30px -18px rgba(14, 23, 38, 0.25);
-  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease, background-color 300ms ease;
+.project,
+.repo-card,
+.github-panel {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background: var(--glass-fill) padding-box, var(--glass-rim) border-box;
+  box-shadow: var(--glass-shine), var(--glass-drop);
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease;
 }
 
 .project {
@@ -1152,20 +1198,33 @@ body::before {
 
 .capability:hover,
 .project:hover,
-[data-theme="dark"] .capability:hover {
-  background: var(--glass-hover);
+.repo-card:hover {
+  background: var(--glass-fill-hover) padding-box, var(--glass-rim) border-box;
   transform: translateY(-3px);
-  box-shadow: var(--glass-shine), 0 18px 40px -18px rgba(14, 23, 38, 0.32);
+  box-shadow: var(--glass-shine), var(--glass-drop-hover);
 }
 
-[data-theme="dark"] .capability,
-[data-theme="dark"] .project {
-  box-shadow: var(--glass-shine), 0 14px 36px -20px rgba(0, 0, 0, 0.7);
+/* Cursor spotlight: Interactions.tsx sets --mx and --my. */
+.capability::after,
+.project::after,
+.repo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 65%);
+  opacity: 0;
+  transition: opacity 300ms ease;
 }
 
-[data-theme="dark"] .capability:hover,
-[data-theme="dark"] .project:hover {
-  box-shadow: var(--glass-shine), 0 22px 48px -20px rgba(0, 0, 0, 0.8);
+@media (hover: hover) {
+  .capability:hover::after,
+  .project:hover::after,
+  .repo-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .tools li {
@@ -1178,15 +1237,15 @@ body::before {
   background: var(--term-glass);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
     0 30px 60px -20px rgba(14, 23, 38, 0.45);
 }
 
 .contact-panel,
 [data-theme="dark"] .contact-panel {
   background: var(--contact-glass);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(14, 23, 38, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(14, 23, 38, 0.5);
 }
 
 .button-quiet,
@@ -1205,6 +1264,599 @@ body::before {
 
 .timeline-item::after {
   background: var(--paper);
+}
+
+/* Tool tracing ------------------------------------------------------------ */
+
+.tools li {
+  position: relative;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease, box-shadow 200ms ease;
+}
+
+[data-trace] .tools li:not(.is-trace) {
+  opacity: 0.45;
+}
+
+.tools li.is-trace,
+.capability:hover .tools li.is-trace,
+.project:hover .tools li.is-trace,
+.role:hover .tools li.is-trace {
+  background: var(--accent);
+  color: var(--paper);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.tools li.is-trace[data-uses]:hover::after {
+  content: attr(data-uses);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.capability.is-traced,
+.project.is-traced {
+  box-shadow: var(--glass-shine), 0 0 0 1.5px var(--accent), var(--glass-drop-hover);
+}
+
+.role.is-traced h3 {
+  color: var(--accent-ink);
+}
+
+/* Copy email and toast ----------------------------------------------------- */
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 32px;
+}
+
+.contact-email-row .contact-email {
+  margin-top: 0;
+}
+
+.copy-button {
+  display: none;
+}
+
+[data-js] .copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e8edf5;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.copy-button:active {
+  transform: scale(0.97);
+}
+
+.copy-button svg,
+.toast svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 999px;
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-size: 0.9375rem;
+  box-shadow: 0 12px 32px -12px rgba(14, 23, 38, 0.5);
+}
+
+.toast svg {
+  color: var(--ok);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+}
+
+/* Interactive terminal ----------------------------------------------------- */
+
+.terminal-screen {
+  max-height: 500px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.terminal.is-interactive .terminal-body {
+  padding-bottom: 0;
+}
+
+.terminal.is-interactive .terminal-screen {
+  cursor: text;
+}
+
+.terminal-repl {
+  padding: 0 24px 22px;
+  font-family: var(--font-code);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.terminal-repl .term-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.repl-log > .term-hint:first-child {
+  margin-top: 10px;
+}
+
+.repl-entry {
+  margin-top: 10px;
+}
+
+.term-head {
+  color: #f2f5fa;
+  font-weight: 500;
+}
+
+.term-err {
+  color: #ff9a9a;
+}
+
+.term-hint {
+  color: #6f7b90;
+}
+
+.terminal-repl a {
+  color: #4cc9ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(76, 201, 255, 0.4);
+  text-underline-offset: 3px;
+}
+
+.terminal-repl a:hover {
+  text-decoration-color: #4cc9ff;
+}
+
+.repl-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 10px;
+}
+
+.repl-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f2f5fa;
+  font: inherit;
+  caret-color: #4cc9ff;
+}
+
+.repl-input::placeholder {
+  color: rgba(167, 177, 194, 0.32);
+}
+
+.terminal:has(.repl-input:focus-visible) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(76, 201, 255, 0.55),
+    0 0 0 5px rgba(76, 201, 255, 0.14),
+    0 30px 60px -20px rgba(14, 23, 38, 0.45);
+}
+
+/* Project visuals ----------------------------------------------------------- */
+
+.project-visual {
+  aspect-ratio: 16 / 9;
+  margin: -10px -10px 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--glass-solid);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project:hover .project-visual img {
+  transform: scale(1.035);
+}
+
+.project-visual.is-diagram {
+  background-color: var(--glass-solid);
+  background-image:
+    linear-gradient(var(--glass-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dg-node rect {
+  fill: var(--glass-solid);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.dg-node.is-key rect {
+  fill: var(--accent-wash);
+  stroke: var(--accent);
+}
+
+.dg-label {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.dg-sub,
+.dg-lane {
+  fill: var(--ink-3);
+  font-family: var(--font-code);
+  font-size: 13px;
+}
+
+.dg-rail {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.dg-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 9;
+}
+
+.dg-head {
+  fill: var(--accent);
+}
+
+.dg-badge rect {
+  fill: var(--glass-solid);
+  stroke: var(--line-strong);
+}
+
+.dg-badge circle {
+  fill: var(--ok);
+}
+
+.dg-badge text {
+  fill: var(--ink-2);
+  font-family: var(--font-code);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-flow {
+    animation: flow 1.4s linear infinite;
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .dg-label {
+    font-size: 25px;
+    transform: translateY(8px);
+  }
+
+  /* Too small to read here; the card text already says the same. */
+  .dg-sub,
+  .dg-lane,
+  .dg-badge {
+    display: none;
+  }
+}
+
+/* GitHub activity ----------------------------------------------------------- */
+
+.github-panel {
+  padding: 24px 28px 26px;
+  border-radius: var(--radius-panel);
+}
+
+.contrib-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 18px;
+  color: var(--ink-2);
+}
+
+.contrib-head strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.contrib-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-3);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+
+.contrib-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.contrib-legend i:first-of-type {
+  margin-left: 4px;
+}
+
+.contrib-legend i:last-of-type {
+  margin-right: 4px;
+}
+
+/* rtl starts the scroller at the newest weeks on narrow screens. */
+.contrib-scroll {
+  overflow-x: auto;
+  direction: rtl;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.contrib-grid {
+  display: grid;
+  gap: 6px;
+  min-width: 680px;
+  direction: ltr;
+}
+
+.contrib-months,
+.contrib-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: 4px;
+}
+
+.contrib-months {
+  color: var(--ink-3);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+
+.contrib-months span {
+  white-space: nowrap;
+}
+
+.contrib-cells {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+}
+
+.contrib-cells i,
+.contrib-cells b {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.contrib-cells i:hover {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 1px;
+}
+
+[data-l="0"] {
+  background: var(--contrib-0);
+}
+
+[data-l="1"] {
+  background: var(--contrib-1);
+}
+
+[data-l="2"] {
+  background: var(--contrib-2);
+}
+
+[data-l="3"] {
+  background: var(--contrib-3);
+}
+
+[data-l="4"] {
+  background: var(--contrib-4);
+  box-shadow: var(--contrib-glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-ready] .github-panel[data-visible] .contrib-cells i {
+    animation: cell-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--c) * 12ms + 250ms);
+  }
+
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+}
+
+.repos-title {
+  margin: 40px 0 16px;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+}
+
+.repo-card a {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* The whole card is the link. */
+.repo-card a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.repo-card:hover .repo-name {
+  color: var(--accent-ink);
+}
+
+.repo-card a:focus-visible {
+  outline: none;
+}
+
+.repo-card:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.repo-card p {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.repo-card p:not(.repo-meta) {
+  flex: 1;
+}
+
+.repo-card .repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+
+.repo-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.repo-meta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.repo-meta svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+@media (max-width: 1000px) {
+  .repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .repos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .github-panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .repl-input {
+    font-size: 16px;
+  }
 }
 
 /* Responsive ------------------------------------------------------------- */
