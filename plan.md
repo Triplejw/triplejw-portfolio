@@ -115,8 +115,8 @@ things that aren't sequences, and the profile photo (per Joshua's request).
 - [x] Build layout, page, styles, OG image, favicon
 - [x] `pnpm lint` + `pnpm build`, screenshot desktop and mobile, critique, fix
 - [x] Update README
-- [ ] Commit, push to `main` (Vercel Git integration deploys production)
-- [ ] Verify the live URL
+- [x] Commit, push to `main` (Vercel Git integration deploys production)
+- [x] Verify the live URL
 
 ## 8. Open items for Joshua
 
