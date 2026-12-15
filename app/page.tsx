@@ -8,6 +8,7 @@ import {
   profile,
   projects,
 } from "./content";
+import { Terminal } from "./components/Terminal";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
@@ -86,22 +87,15 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="glance reveal" style={step(4)} aria-label="At a glance">
-            <dl>
-              {hero.glance.map((item) => (
-                <div key={item.label}>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="hero-visual reveal" style={step(4)}>
+            <Terminal lines={hero.terminal} title="joshua@triplejw: ~" />
             {profile.availability && (
               <p className="availability">
                 <span className="availability-dot" aria-hidden="true" />
                 {profile.availability}
               </p>
             )}
-          </aside>
+          </div>
         </section>
 
         <section className="section container" id="skills" aria-labelledby="skills-title">

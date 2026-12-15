@@ -138,3 +138,11 @@ things that aren't sequences, and the profile photo (per Joshua's request).
 - Copy written with coreyhaines31/marketingskills `copywriting` (no AI tells,
   only supportable claims, using the résumé's own voice).
 - Canonical URL is now https://www.triplejw.in.
+
+## 10. Revision 3 (2026-12-15)
+
+- Hero visual: Joshua chose a live terminal from four options (request flow,
+  terminal, giant name, ambient background). It types a short session once on
+  load; the text lives in `hero.terminal` in `app/content.ts`. Without
+  JavaScript or with reduced motion, the finished session shows straight away.
+- Degree corrected to "B.Tech, Electronics and Communication Engineering".

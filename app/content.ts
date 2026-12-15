@@ -22,13 +22,26 @@ export const hero = {
   headline: "I build backend features and see them through to production",
   summary:
     "I'm a software engineer focused on the backend. I write APIs in Python, design the PostgreSQL databases behind them, and deploy and run them on Linux servers with Docker. My degree in electronics gave me a second skill set in computer vision, which I use to build AI features into the products I work on.",
-  glance: [
-    { label: "Focus", value: "Backend, databases and deployment" },
-    { label: "Also", value: "Computer vision and AI models" },
-    { label: "Based in", value: "Chennai, India. Open to remote" },
-    { label: "Education", value: "B.Tech, Karunya Institute, 2026" },
-  ],
+  // The terminal session typed out in the hero. "cmd" lines are typed,
+  // "out" lines appear after them, "ok" lines get a green check.
+  terminal: [
+    { kind: "cmd", text: "whoami" },
+    { kind: "out", text: "Joshua JJ Wonder" },
+    { kind: "out", text: "Software engineer, Chennai, India" },
+    { kind: "cmd", text: "cat focus.txt" },
+    { kind: "out", text: "Backend APIs, databases and deployment" },
+    { kind: "out", text: "Computer vision and AI models" },
+    { kind: "cmd", text: "ls stack/" },
+    { kind: "list", text: "python    fastapi   postgresql" },
+    { kind: "list", text: "docker    linux     pytorch" },
+    { kind: "cmd", text: "ship --to production" },
+    { kind: "ok", text: "tests passed" },
+    { kind: "ok", text: "deployed with docker compose" },
+    { kind: "ok", text: "live" },
+  ] as TerminalLine[],
 };
+
+export type TerminalLine = { kind: "cmd" | "out" | "list" | "ok"; text: string };
 
 export const capabilities = [
   {
@@ -130,7 +143,7 @@ export const projects = [
 export const languages = ["Python", "SQL", "JavaScript", "TypeScript", "HTML and CSS"];
 
 export const education = {
-  degree: "B.Tech, Electrical, Electronics and Communications Engineering",
+  degree: "B.Tech, Electronics and Communication Engineering",
   school: "Karunya Institute of Technology and Sciences, Coimbatore",
   period: "2022 – 2026",
 };
