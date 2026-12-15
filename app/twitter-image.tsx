@@ -15,27 +15,27 @@ export default function TwitterImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#F1F3EE",
-          color: "#10231C",
+          background: "#F2F4F7",
+          color: "#0E1726",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#44564D" }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#47536A" }}>
           Hi, I&apos;m Joshua JJ Wonder
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>
           <span>Software engineer</span>
-          <span style={{ color: "#0F6B4B" }}>Backend, DevOps &amp; AI</span>
+          <span style={{ color: "#0A6EA8" }}>Backend, DevOps &amp; AI</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 28, color: "#44564D" }}>
+          <div style={{ display: "flex", fontSize: 28, color: "#47536A" }}>
             Python, FastAPI, PostgreSQL, Docker, computer vision
           </div>
           <svg width="96" height="96" viewBox="0 0 32 32">
             <defs>
               <linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#0F6B4B" />
-                <stop offset="1" stopColor="#B8891C" />
+                <stop offset="0" stopColor="#0A6EA8" />
+                <stop offset="1" stopColor="#3346D3" />
               </linearGradient>
             </defs>
             <rect width="32" height="32" rx="9" fill="url(#g)" />

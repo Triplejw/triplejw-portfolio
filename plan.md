@@ -163,3 +163,10 @@ things that aren't sequences, and the profile photo (per Joshua's request).
   Dark paper #0B1511, ink #EAF1EC, accent mint #4FDC9F, gradient mint to gold #E8C25A.
 - Type: Chakra Petch for headings, role and card titles and the wordmark; IBM Plex Sans for body;
   IBM Plex Mono for labels and the terminal.
+
+## 15. Experiment 4: "Telemetry blue" (branch `experiment-4`, from `experiment-2`)
+
+- Keeps experiment 2's type (Chakra Petch, IBM Plex Sans, IBM Plex Mono); replaces the green and brass.
+- Colour: cool steel graphite with an electric cyan to cobalt accent, like a race HUD or monitoring dashboard.
+  Light paper #F2F4F7, ink #0E1726, accent #0A6EA8, gradient #0A78B4 to #3346D3.
+  Dark paper #0A0E15, ink #E8EDF5, accent #4CC9FF, gradient #3FD0FF to #7B8CFF.
