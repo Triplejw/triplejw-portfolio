@@ -125,3 +125,16 @@ things that aren't sequences, and the profile photo (per Joshua's request).
 - Employer name: GitHub bio says "Potters Maps", the org is Potters Tech. Site uses Potters Tech.
 - "Open to full-time roles" line: confirm this is still true.
 - Confirm you're comfortable naming Bumigram and the feature-level detail shown.
+
+## 9. Revision 2 (2026-12-15, Joshua's feedback)
+
+- Make the site an evergreen skeleton: the hero says who Joshua is, not his current job.
+- Remove the map illustration and all domain-specific depth (PR counts, internals).
+- Experience: one-line summary plus 1–4 plain bullets per role, taken from the
+  new résumé (`Experienced_Resume.pdf`, now the downloadable PDF).
+- New "What I work on" section: skill areas in plain terms plus tools.
+- Soft load-in of the hero (one staggered fade, off under reduced motion).
+- Dark mode: follows the system, toggle in the header, no flash on load.
+- Copy written with coreyhaines31/marketingskills `copywriting` (no AI tells,
+  only supportable claims, using the résumé's own voice).
+- Canonical URL is now https://www.triplejw.in.
