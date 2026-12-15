@@ -57,7 +57,7 @@ export default function Home() {
           </nav>
           <ThemeToggle />
           <a className="button button-small" href={profile.resume} download>
-            Résumé
+            Resume
           </a>
         </div>
       </header>
@@ -83,7 +83,7 @@ export default function Home() {
             </p>
             <div className="hero-actions reveal" style={step(4)}>
               <a className="button" href={profile.resume} download>
-                Download résumé
+                Download resume
               </a>
               <a className="button button-quiet" href={`mailto:${profile.email}`}>
                 Email me
@@ -230,7 +230,7 @@ export default function Home() {
               <ul className="contact-links">
                 <li><ExternalLink className="text-link" href={profile.linkedin}>LinkedIn</ExternalLink></li>
                 <li><ExternalLink className="text-link" href={profile.github}>GitHub</ExternalLink></li>
-                <li><a className="text-link" href={profile.resume} download>Download résumé (PDF)</a></li>
+                <li><a className="text-link" href={profile.resume} download>Download resume (PDF)</a></li>
               </ul>
             </div>
           </div>

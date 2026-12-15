@@ -10,7 +10,7 @@ Source for [triplejw.in](https://www.triplejw.in), the portfolio of Joshua JJ Wo
 3. Experience: one short entry per role
 4. Projects, education and credentials, contact
 
-Light and dark themes (follows the system, with a toggle). The résumé download
+Light and dark themes (follows the system, with a toggle). The resume download
 is `public/Joshua-JJ-Wonder-Resume.pdf`; replace that file to update it.
 
 ## Stack
