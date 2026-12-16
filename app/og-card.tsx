@@ -5,6 +5,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BrandMark } from "./components/BrandMark";
 import { hero } from "./content";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -52,18 +53,7 @@ export async function renderOgCard() {
           <div style={{ display: "flex", fontSize: 26, color: "#47536A" }}>
             Python, FastAPI, PostgreSQL, Docker, computer vision
           </div>
-          <svg width="96" height="96" viewBox="0 0 32 32">
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#0A78B4" />
-                <stop offset="1" stopColor="#3346D3" />
-              </linearGradient>
-            </defs>
-            <rect width="32" height="32" rx="9" fill="url(#g)" />
-            <path d="M11.5 10.5 7 16l4.5 5.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M18.25 9.5 13.75 22.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20.5 10.5 25 16l-4.5 5.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <BrandMark size={96} />
         </div>
       </div>
     ),

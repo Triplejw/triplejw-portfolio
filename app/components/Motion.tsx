@@ -38,7 +38,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
           if (!motion) return;
 
           const cleanups = [heroIntro(q), heroParallax(q), sectionHeads(q), cardReveals(q), timeline(q), diagrams(q), calendar(q), scrollProgress(q)];
-          if (fine) cleanups.push(magnetic(q));
+          if (fine) cleanups.push(magnetic(q), logoTrace(q));
           return () => cleanups.forEach((fn) => fn?.());
         },
       );
@@ -72,7 +72,8 @@ function heroIntro(q: Q) {
   const split = SplitText.create(role, { type: "words", mask: "words", tag: "span" });
   const tl = gsap.timeline({ defaults: { ease: EASE, duration: 0.9 } });
 
-  tl.from(greeting, { autoAlpha: 0, duration: 0.3 }, 0.05)
+  tl.from(q(".logo-line"), { drawSVG: 0, duration: 1.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, 0)
+    .from(greeting, { autoAlpha: 0, duration: 0.3 }, 0.05)
     .to(
       greeting,
       {
@@ -270,4 +271,19 @@ function magnetic(q: Q) {
     };
   });
   return () => offs.forEach((off) => off());
+}
+
+// Hovering the name retraces the mark's line, start to finish.
+function logoTrace(q: Q) {
+  const [wordmark] = q(".wordmark");
+  const line = wordmark?.querySelector(".logo-line");
+  if (!wordmark || !line) return;
+  const trace = gsap.fromTo(
+    line,
+    { drawSVG: "0% 0%" },
+    { drawSVG: "0% 100%", duration: 0.7, ease: "power2.inOut", paused: true, immediateRender: false },
+  );
+  const onEnter = () => trace.restart();
+  wordmark.addEventListener("pointerenter", onEnter);
+  return () => wordmark.removeEventListener("pointerenter", onEnter);
 }

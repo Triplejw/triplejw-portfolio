@@ -18,6 +18,14 @@ Hovering a tool chip highlights everywhere that tool is used.
 Light and dark themes (follows the system, with a toggle). The resume download
 is `public/Joshua-JJ-Wonder-Resume.pdf`; replace that file to update it.
 
+## Brand
+
+The TripleJW mark is one unbroken line where the J's stem runs straight into a W,
+giving three equal peaks (Triple J W), in a rounded telemetry blue gradient tile.
+Its path lives in [`app/brand.ts`](app/brand.ts) and feeds the header logo, the
+Apple touch icon and the social card; `app/icon.svg` (the favicon) repeats it, so
+change both together. On load the line draws itself, and it retraces on hover.
+
 ## Stack
 
 Next.js 16 (App Router, static with a daily refresh for the GitHub section), React 19, TypeScript, hand-written CSS,

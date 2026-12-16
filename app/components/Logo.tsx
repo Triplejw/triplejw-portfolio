@@ -1,6 +1,7 @@
 import { useId } from "react";
+import { mark } from "../brand";
 
-// The site mark: a code tag "</>" in a gradient tile.
+// The site mark (see app/brand.ts) in a gradient tile that follows the theme.
 export function Logo({ size = 30 }: { size?: number }) {
   const id = useId();
   const gradient = `logo-gradient-${id}`;
@@ -13,12 +14,16 @@ export function Logo({ size = 30 }: { size?: number }) {
           <stop offset="1" stopColor="var(--grad-b)" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill={`url(#${gradient})`} />
-      <g fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path className="logo-left" d="M11.5 10.5 7 16l4.5 5.5" />
-        <path className="logo-slash" d="M18.25 9.5 13.75 22.5" />
-        <path className="logo-right" d="M20.5 10.5 25 16l-4.5 5.5" />
-      </g>
+      <rect width="32" height="32" rx={mark.radius} fill={`url(#${gradient})`} />
+      <path
+        className="logo-line"
+        d={mark.path}
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth={mark.stroke}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
