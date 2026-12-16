@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 import type { TerminalLine } from "../content";
 import { runCommand, completeCommand, type Output } from "./terminal-commands";
 
@@ -75,6 +77,17 @@ export function Terminal({ lines, title }: { lines: TerminalLine[]; title: strin
     const screen = screenRef.current;
     if (screen && entries.length) screen.scrollTop = screen.scrollHeight;
   }, [entries]);
+
+  // New output slides in line by line (GSAP), unless motion is reduced.
+  useGSAP(
+    () => {
+      if (!entries.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const lines = screenRef.current?.querySelectorAll(".repl-entry:last-child > .term-line");
+      if (!lines?.length) return;
+      gsap.from(lines, { autoAlpha: 0, x: -8, duration: 0.35, stagger: 0.035, ease: "power2.out", clearProps: "all" });
+    },
+    { dependencies: [entries], scope: screenRef },
+  );
 
   // Clicking anywhere in the terminal focuses the prompt, unless the visitor
   // is selecting text or clicking a link.

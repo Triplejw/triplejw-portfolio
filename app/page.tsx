@@ -13,8 +13,8 @@ import { CopyEmail } from "./components/CopyEmail";
 import { GitHubActivity } from "./components/GitHubActivity";
 import { Interactions } from "./components/Interactions";
 import { Logo } from "./components/Logo";
+import { Motion } from "./components/Motion";
 import { ProjectDiagram } from "./components/ProjectDiagram";
-import { ScrollReveal } from "./components/ScrollReveal";
 import { Terminal } from "./components/Terminal";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { Toaster } from "./components/Toaster";
@@ -47,7 +47,7 @@ const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default function Home() {
   return (
-    <>
+    <Motion>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -71,6 +71,7 @@ export default function Home() {
             Resume
           </a>
         </div>
+        <span className="scroll-progress" aria-hidden="true" />
       </header>
 
       <main id="main">
@@ -266,7 +267,6 @@ export default function Home() {
         </section>
       </main>
 
-      <ScrollReveal />
       <Interactions />
       <Toaster />
 
@@ -274,6 +274,6 @@ export default function Home() {
         <p>© {new Date().getFullYear()} {profile.name}</p>
         <p>{profile.location}</p>
       </footer>
-    </>
+    </Motion>
   );
 }

@@ -22,7 +22,8 @@ is `public/Joshua-JJ-Wonder-Resume.pdf`; replace that file to update it.
 
 Next.js 16 (App Router, static with a daily refresh for the GitHub section), React 19, TypeScript, hand-written CSS,
 Chakra Petch, IBM Plex Sans and IBM Plex Mono via `next/font`, with a telemetry blue
-glass theme. Deployed on Vercel from `main`. Earlier designs are tagged `v1-stable` and `v2-stable`.
+glass theme. Motion is GSAP (ScrollTrigger, SplitText, ScrambleText, DrawSVG) in
+[`app/components/Motion.tsx`](app/components/Motion.tsx); it is off under reduced motion. Deployed on Vercel from `main`. Earlier designs are tagged `v1-stable` and `v2-stable`.
 
 ## Editing content
 
